@@ -11,6 +11,12 @@ _java_default_version:
   Fedora: 25
   Gentoo: 8
   RedHat: 17
+  # EL 10 ships OpenJDK 21 and 25 only.
+  AlmaLinux-10: 21
+  CentOS-10: 21
+  OracleLinux-10: 21
+  RedHat-10: 21
+  Rocky-10: 21
   Ubuntu: 19
   Ubuntu-18: 17
   Ubuntu-20: 17
