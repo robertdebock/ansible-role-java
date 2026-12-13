@@ -24,6 +24,10 @@ _java_default_version:
   Ubuntu-24: 21
   Ubuntu-26: 25
   Suse: 8
+  # Leap 16 ships OpenJDK 17, 21 and 25 only; Tumbleweed ships 8, 11, 17, 21 and 25.
+  openSUSE Leap-15: 8
+  openSUSE Leap-16: 21
+  openSUSE Tumbleweed: 21
 java_default_version: "{{ _java_default_version[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_java_default_version[ansible_facts['distribution']] | default(_java_default_version[ansible_facts['os_family']] | default(_java_default_version['default'] ))) }}"
 
 # This part maps the type of java package (jre/jdk) to a package name
@@ -44,6 +48,7 @@ _java_openjdk_package:
       Gentoo: jre
       Ubuntu: openjdk-8-jre
       openSUSE Leap: java-1_8_0-openjdk
+      openSUSE Tumbleweed: java-1_8_0-openjdk
     9:
       default: openjdk-9-jre
     10:
@@ -86,6 +91,7 @@ _java_openjdk_package:
       Gentoo: jdk
       Ubuntu: openjdk-8-jdk
       openSUSE Leap: java-1_8_0-openjdk-devel
+      openSUSE Tumbleweed: java-1_8_0-openjdk-devel
     9:
       default: java-9-openjdk-devel
       Ubuntu: openjdk-9-jdk
