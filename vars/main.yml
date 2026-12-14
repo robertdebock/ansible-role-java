@@ -6,6 +6,7 @@ _java_default_version:
   default: 11
   Alpine: 8
   Amazon: 17
+  Archlinux: 21
   Debian-12: 17
   Debian-13: 21
   Fedora: 25
@@ -42,6 +43,7 @@ _java_openjdk_package:
       openSUSE Leap: java-1_7_0-openjdk
     8:
       default: java-1.8.0-openjdk
+      Archlinux: jre8-openjdk
       Alpine: openjdk8-jre-base
       Debian: openjdk-8-jre
       Fedora: java-1.8.0-openjdk-headless
@@ -55,6 +57,7 @@ _java_openjdk_package:
       default: openjdk-10-jre
     11:
       default: java-11-openjdk
+      Archlinux: jre11-openjdk
       Debian: openjdk-11-jre
       Fedora: java-11-openjdk-headless
       Ubuntu: openjdk-11-jre
@@ -64,6 +67,7 @@ _java_openjdk_package:
       default: openjdk-13-jre
     17:
       default: java-17-openjdk-headless
+      Archlinux: jre17-openjdk
       Amazon: java-17-amazon-corretto
       Debian: openjdk-17-jre
       Ubuntu: openjdk-17-jre
@@ -71,10 +75,12 @@ _java_openjdk_package:
       default: openjdk-19-jre
     21:
       default: java-21-openjdk-headless
+      Archlinux: jre21-openjdk
       Debian: openjdk-21-jre
       Ubuntu: openjdk-21-jre
     25:
       default: java-25-openjdk-headless
+      Archlinux: jre25-openjdk
       Debian: openjdk-25-jre
       Ubuntu: openjdk-25-jre
   jdk:
@@ -86,6 +92,7 @@ _java_openjdk_package:
       openSUSE Leap: java-1_7_0-openjdk-devel
     8:
       default: java-1.8.0-openjdk-devel
+      Archlinux: jdk8-openjdk
       Alpine: openjdk8
       Debian: openjdk-8-jdk
       Gentoo: jdk
@@ -99,6 +106,7 @@ _java_openjdk_package:
       default: openjdk-10-jdk
     11:
       default: java-11-openjdk-devel
+      Archlinux: jdk11-openjdk
       Debian: openjdk-11-jdk
       Ubuntu: openjdk-11-jdk
     12:
@@ -107,6 +115,7 @@ _java_openjdk_package:
       default: openjdk-13-jdk
     17:
       default: java-17-openjdk-devel
+      Archlinux: jdk17-openjdk
       Amazon: java-17-amazon-corretto-devel
       Debian: openjdk-17-jdk
       Ubuntu: openjdk-17-jdk
@@ -114,10 +123,12 @@ _java_openjdk_package:
       default: openjdk-19-jdk
     21:
       default: java-21-openjdk-devel
+      Archlinux: jdk21-openjdk
       Debian: openjdk-21-jdk
       Ubuntu: openjdk-21-jdk
     25:
       default: java-25-openjdk-devel
+      Archlinux: jdk25-openjdk
       Debian: openjdk-25-jdk
       Ubuntu: openjdk-25-jdk
 java_openjdk_package: "{{ _java_openjdk_package[java_type][java_version | int][ansible_facts['distribution']] | default(_java_openjdk_package[java_type][java_version | int]['default'] | default([])) }}"
